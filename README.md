@@ -16,7 +16,7 @@
 
 ```bash
 # installer: checksum-verified release into ~/.local/bin
-curl -fsSL https://raw.githubusercontent.com/fschrhunt/drif/main/install.sh | sh
+curl -fsSL https://get.fschrhunt.com/drif/install.sh | sh
 
 # Homebrew: the repository is its own tap, so the URL is explicit
 brew tap fschrhunt/drif https://github.com/fschrhunt/drif
