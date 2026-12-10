@@ -26,6 +26,12 @@ brew install drif
 go install ./cmd/drif && ln -sf drif "$(go env GOPATH)/bin/git-drif"
 ```
 
+To keep drif current with [update](https://github.com/arocomputer/update), add its `.update` file:
+
+```sh
+curl -fsSL https://get.fschrhunt.com/drif/drif.update -o ~/.config/update/drif.update
+```
+
 Homebrew only infers a tap URL for a repository named `homebrew-<name>`, so
 `brew install fschrhunt/drif/drif` alone cannot work: it would look for
 `fschrhunt/homebrew-drif`. drif keeps its formula in the main repository (`drif.rb`), which is why

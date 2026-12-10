@@ -1,0 +1,9 @@
+// drif.update: lets update (github.com/arocomputer/update) keep drif current.
+// Install it once:
+//   curl -fsSL https://get.fschrhunt.com/drif/drif.update -o ~/.config/update/drif.update
+// and run "update service install", or "update ~/.config/update/drif.update" by hand.
+
+update drif
+
+source https://get.fschrhunt.com/drif/
+key ed25519:RxRSOYwhzx7IshpzyHQmJkXVzxXzH3VxO0Kutkotzho=
