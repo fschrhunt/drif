@@ -3,10 +3,13 @@
 Written by each release, newest first; the same notes are on
 [GitHub Releases](https://github.com/fschrhunt/drif/releases).
 
-## Unreleased
+## v0.2.0 · 2026-12-10
 
 - The interactive worktree view updates automatically; Git reloads run in the background.
   The `--watch` flag and `watch` setting are no longer needed.
+
+- Releases are signed for [update](https://github.com/arocomputer/update) and served from
+  get.fschrhunt.com/drif. When update is installed, install.sh sets it up to keep drif current.
 
 ## v0.1.1 · 2026-11-01
 
