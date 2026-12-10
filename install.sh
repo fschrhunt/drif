@@ -3,13 +3,13 @@
 # against the release's checksums, into ~/.local/bin (or $DRIF_INSTALL_DIR).
 # Run it again to update. `git drif` is linked beside the binary.
 #
-#   curl -fsSL https://raw.githubusercontent.com/fschrhunt/drif/main/install.sh | sh
-#   curl -fsSL https://raw.githubusercontent.com/fschrhunt/drif/main/install.sh | sh -s -- --version v1.0.0
+#   curl -fsSL https://get.fschrhunt.com/drif/install.sh | sh
+#   curl -fsSL https://get.fschrhunt.com/drif/install.sh | sh -s -- --version v1.0.0
 #
-# $DRIF_RELEASES replaces https://github.com/fschrhunt/drif/releases, for testing.
+# $DRIF_RELEASES replaces https://get.fschrhunt.com/drif, for testing.
 set -eu
 
-releases=${DRIF_RELEASES:-https://github.com/fschrhunt/drif/releases}
+releases=${DRIF_RELEASES:-https://get.fschrhunt.com/drif}
 dir=${DRIF_INSTALL_DIR:-$HOME/.local/bin}
 version=${DRIF_VERSION:-}
 
