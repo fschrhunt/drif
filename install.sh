@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs drif from its GitHub release: the archive for this computer, checked
 # against the release's checksums, into ~/.local/bin (or $DRIF_INSTALL_DIR).
-# Run it again to update. `git drif` is linked beside the binary.
+# update keeps it current once installed (see below); running this again also updates. `git drif` is linked beside the binary.
 #
 #   curl -fsSL https://get.fschrhunt.com/drif/install.sh | sh
 #   curl -fsSL https://get.fschrhunt.com/drif/install.sh | sh -s -- --version v1.0.0
@@ -90,6 +90,19 @@ chmod 755 "$dir/.drif.next"
 mv -f "$dir/.drif.next" "$dir/drif"
 ln -sfn drif "$dir/git-drif"
 echo "Installed $dir/drif and $dir/git-drif"
+
+# Hand future updates to update (github.com/arocomputer/update) when it's
+# installed: this release's drif.update goes in update's folder, pointed at this
+# install. An existing file is the owner's and stays as it is.
+if command -v update >/dev/null 2>&1; then
+  if [ "$(id -u)" = 0 ]; then policies=/etc/update; else policies=${XDG_CONFIG_HOME:-$HOME/.config}/update; fi
+  if [ ! -e "$policies/drif.update" ] && fetch "$releases/download/$version/drif.update" "$work/drif.update" 2>/dev/null; then
+    mkdir -p "$policies"
+    { cat "$work/drif.update"; printf 'path %s/drif\n' "$(cd "$dir" && pwd)"; } > "$policies/drif.update"
+    chmod 644 "$policies/drif.update"
+    echo "update keeps drif current: $policies/drif.update"
+  fi
+fi
 
 case ":$PATH:" in
   *":$dir:"*) ;;
