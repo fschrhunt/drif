@@ -30,8 +30,8 @@
 - `install.sh`: downloads a release, checks it against `checksums.txt`, and links `git-drif`.
 - `.github/release/release.sh`: reviews the release notes, then releases through Actions; `changelog.sh` writes
   them into the release commit. Never edit `CHANGELOG.md` by hand.
-- `.github/release/formula.sh` and `.github/release/formula_pr.py`: generate `drif.rb` from release checksums and
-  open it as a reviewable PR; automation never merges it.
+- `.github/release/formula.sh`: writes the Homebrew formula from release checksums; the release
+  workflow commits it to `Formula/drif.rb` in fschrhunt/homebrew-tap.
 - `.github/release/package.py`: shared local/CI archive build and verification.
 - `.github/workflows/`: CI (Linux, macOS, and a `Required` aggregate the ruleset names), release,
   and weekly dependency updates. `.github/rulesets/main.json` is the branch protection source of
