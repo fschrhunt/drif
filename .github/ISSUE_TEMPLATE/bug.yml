@@ -31,3 +31,22 @@ body:
       render: text
     validations:
       required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: The part this is about, if you know. It labels the issue.
+      options:
+        - tui
+        - git
+        - config
+        - cli
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      description: Where it happens. It labels the issue.
+      multiple: true
+      options:
+        - macOS
+        - Linux

@@ -1,0 +1,27 @@
+{
+  "areas": {
+    "tui": {
+      "description": "The viewer: layout, rendering, keys and themes",
+      "paths": [
+        "internal/tui/**",
+        "internal/render/**",
+        "internal/layout/**",
+        "internal/keys/**",
+        "internal/theme/**"
+      ]
+    },
+    "git": {
+      "description": "Reading diffs, patches and history",
+      "paths": ["internal/git/**", "internal/patch/**", "internal/expand/**"]
+    },
+    "config": {
+      "description": "Settings and paths",
+      "paths": ["internal/config/**", "internal/paths/**"]
+    },
+    "cli": {
+      "description": "The drif and git-drif commands",
+      "paths": ["cmd/**"]
+    }
+  },
+  "platforms": ["macOS", "Linux"]
+}

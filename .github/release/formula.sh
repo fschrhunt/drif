@@ -43,23 +43,23 @@ class Drif < Formula
 
   on_macos do
     on_arm do
-      url '$(url darwin_arm64)'
-      sha256 '$(sha darwin_arm64)'
+      url "$(url darwin_arm64)"
+      sha256 "$(sha darwin_arm64)"
     end
     on_intel do
-      url '$(url darwin_amd64)'
-      sha256 '$(sha darwin_amd64)'
+      url "$(url darwin_amd64)"
+      sha256 "$(sha darwin_amd64)"
     end
   end
 
   on_linux do
     on_arm do
-      url '$(url linux_arm64)'
-      sha256 '$(sha linux_arm64)'
+      url "$(url linux_arm64)"
+      sha256 "$(sha linux_arm64)"
     end
     on_intel do
-      url '$(url linux_amd64)'
-      sha256 '$(sha linux_amd64)'
+      url "$(url linux_amd64)"
+      sha256 "$(sha linux_amd64)"
     end
   end
 
@@ -75,7 +75,7 @@ class Drif < Formula
   end
 
   test do
-    assert_equal '$tag', shell_output("#{bin}/drif --version").strip.split.last
+    assert_equal "$tag", shell_output("#{bin}/drif --version").strip.split.last
   end
 end
 RUBY
