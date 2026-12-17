@@ -18,9 +18,8 @@
 # installer: checksum-verified release into ~/.local/bin
 curl -fsSL https://get.fschrhunt.com/drif/install.sh | sh
 
-# Homebrew: the repository is its own tap, so the URL is explicit
-brew tap fschrhunt/drif https://github.com/fschrhunt/drif
-brew install drif
+# Homebrew
+brew install fschrhunt/tap/drif
 
 # from a checkout
 go install ./cmd/drif && ln -sf drif "$(go env GOPATH)/bin/git-drif"
@@ -32,11 +31,15 @@ To keep drif current with [update](https://github.com/arocomputer/update), add i
 curl -fsSL https://get.fschrhunt.com/drif/drif.update -o ~/.config/update/drif.update
 ```
 
-Homebrew only infers a tap URL for a repository named `homebrew-<name>`, so
-`brew install fschrhunt/drif/drif` alone cannot work: it would look for
-`fschrhunt/homebrew-drif`. drif keeps its formula in the main repository (`drif.rb`), which is why
-the tap is added by URL. Because that tap is not official, current Homebrew will not load it until
-you trust it; it prints the exact `brew trust` command to run.
+The formula lives in [fschrhunt/homebrew-tap](https://github.com/fschrhunt/homebrew-tap), and each
+release updates it, so `brew upgrade drif` brings the latest. If you installed drif from its own
+repository's tap before, `brew update` tells you it has moved. Move it over with:
+
+```sh
+brew uninstall drif
+brew untap fschrhunt/drif
+brew install fschrhunt/tap/drif
+```
 
 The `git-drif` link makes `git drif` work; git looks up `git-<name>` on `PATH`. Releases carry a build
 provenance attestation:

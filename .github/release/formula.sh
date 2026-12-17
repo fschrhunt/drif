@@ -1,10 +1,10 @@
 #!/bin/sh
 # Writes drif.rb, the Homebrew formula that installs a release's binary, from
 # the release's checksums.txt. Tags and digests are strictly validated before
-# emitting Ruby literals. The release workflow runs it after publishing; drif's
-# repository is its own tap:
+# emitting Ruby literals. The release workflow runs it after publishing and
+# commits the result to Formula/drif.rb in fschrhunt/homebrew-tap:
 #
-#   brew tap fschrhunt/drif https://github.com/fschrhunt/drif && brew install drif
+#   brew install fschrhunt/tap/drif
 #
 # usage: .github/release/formula.sh vX.Y.Z CHECKSUMS > drif.rb
 set -eu

@@ -51,18 +51,16 @@ token setup.
 `.github/release/release.sh vX.Y.Z` drafts the release notes, opens them in your
 editor, and asks Actions to release. The workflow adds the notes to `CHANGELOG.md`
 in a release commit, tags it, opens a PR that brings the changelog to main, then
-builds the archives, attests them, publishes with the same notes and opens a
-Homebrew formula PR. Automation never
-merges the formula PR.
+builds the archives, attests them, publishes with the same notes and puts the
+formula in [fschrhunt/homebrew-tap](https://github.com/fschrhunt/homebrew-tap).
 
 ## Formula updates
 
-After publication, the release workflow proposes the latest release's formula
-in a release PR against main. Review and merge after required checks pass. An
-unchanged formula creates no PR. Retries reuse only an open PR from the same
-author containing one formula-only automation commit with identical content and
-file mode; human edits and closed PRs require manual review and are never
-overwritten.
+After publication, the release workflow writes the release's formula with
+`.github/release/formula.sh` and commits it to `Formula/drif.rb` in
+fschrhunt/homebrew-tap, but only while the release is the latest stable one. The
+tap installs, tests and audits every formula on each change. To change the
+formula, change `formula.sh`; the next release brings it.
 
 ## Dependency updates
 

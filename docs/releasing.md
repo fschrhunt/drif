@@ -15,12 +15,13 @@ Create the environment (already done for this repository):
 gh api --method PUT repos/fschrhunt/drif/environments/release
 ```
 
-Create a **fine-grained personal access token** scoped to `fschrhunt/drif` with:
+Create a **fine-grained personal access token** scoped to `fschrhunt/drif` and
+`fschrhunt/homebrew-tap` with:
 
 | Permission | Access | Why |
 | --- | --- | --- |
-| Contents | read and write | push the tag, push the formula branch |
-| Pull requests | read and write | open and update the formula PR |
+| Contents | read and write | push the tag and the release branch; commit the formula to the tap |
+| Pull requests | read and write | open the PR that brings the changelog to main |
 | Metadata | read | mandatory for every fine-grained token |
 
 Store it as an environment secret. The command prompts, so the value never
@@ -56,7 +57,7 @@ The tag starts `.github/workflows/release.yml`:
 | --- | --- |
 | `check` | the tag is a release commit on top of `main` that only changes the changelog, which has its section; `./x check` passes |
 | `release` | builds and verifies linux/darwin × amd64/arm64 archives with `CGO_ENABLED=0`, writes `checksums.txt`, attests those same archives, publishes the release with notes from the changelog |
-| `formula` | regenerates `drif.rb` from the release checksums and opens a review PR; automation never merges it |
+| `formula` | writes the formula from the release checksums and commits it to `Formula/drif.rb` in fschrhunt/homebrew-tap, while the release is the latest stable one |
 | `install` | runs `install.sh` against the published release on Linux and macOS and checks `drif --version` |
 
 If a release fails after the tag exists, delete the tag and its `release/` branch,
