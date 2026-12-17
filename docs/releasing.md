@@ -12,7 +12,7 @@ pushed with it does not start another workflow.
 Create the environment (already done for this repository):
 
 ```sh
-gh api --method PUT repos/fschrhunt/drif/environments/release
+gh api --method PUT repos/fschrhunt/drif/environments/Release
 ```
 
 Create a **fine-grained personal access token** scoped to `fschrhunt/drif` and
@@ -28,13 +28,13 @@ Store it as an environment secret. The command prompts, so the value never
 enters your shell history:
 
 ```sh
-gh secret set RELEASE_TOKEN --env release -R fschrhunt/drif
+gh secret set RELEASE_TOKEN --env Release -R fschrhunt/drif
 ```
 
 Check both exist:
 
 ```sh
-gh secret list --env release -R fschrhunt/drif
+gh secret list --env Release -R fschrhunt/drif
 gh api repos/fschrhunt/drif/environments --jq '.environments[].name'
 ```
 
@@ -115,7 +115,7 @@ What limits the damage if an account or a token is compromised:
 | Branch protection on `main` | unreviewed commits, force-pushes, deleting the branch |
 | The `Required` check | merging without Linux and macOS passing |
 | Protected release tags | deleting or moving a published version |
-| The `release` environment policy | reading `RELEASE_TOKEN` from a workflow on any ref other than `main` or `v*` |
+| The `Release` environment policy | reading `RELEASE_TOKEN` from a workflow on any ref other than `main` or `v*` |
 | A fine-grained token | reaching other repositories, or repository settings, with the release token |
 | Build provenance | publishing an artifact that does not match the tag |
 
@@ -127,6 +127,6 @@ What is not guarded, stated plainly:
 - **There is no second pair of eyes.** `required_approving_review_count` is 0,
   so "reviewed" means the author merged their own PR after CI.
 - **Anyone with write access can run any workflow**, including one that asks for
-  the `release` environment. Today that is one account. If collaborators are
+  the `Release` environment. Today that is one account. If collaborators are
   added, put required reviewers on the environment and add a `creation` rule to
   the tag ruleset.
