@@ -7,6 +7,7 @@ Use Go 1.26 or newer and Python 3.9 or newer (standard library only, for the
 release tooling):
 
 ```sh
+./x hooks                   # once per clone: the pre-commit hook
 ./x check                   # fmt, vet, build and race tests
 ./x test ./internal/patch   # focused package tests
 ./x build -o drif ./cmd/drif

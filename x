@@ -16,6 +16,7 @@ usage: ./x [command] [args...]
   demo [--edges]     Build the demo repository and review it
   release-check [vX.Y.Z] Build and verify four temporary release archives
   dist vX.Y.Z       Build and verify release archives in dist/; never publish
+  hooks              Install the pre-commit hook (Husky), once per clone
   help | --help | -h Show this help
 EOF
 }
@@ -27,7 +28,7 @@ command=${1-check}
 if [ "$#" -gt 0 ]; then shift; fi
 
 case "$command" in
-    check|lint) [ "$#" -eq 0 ] || invalid ;;
+    check|lint|hooks) [ "$#" -eq 0 ] || invalid ;;
     fmt)
         [ "$#" -eq 0 ] || { [ "$#" -eq 1 ] && [ "$1" = "--check" ]; } || invalid
         ;;
@@ -65,6 +66,7 @@ case "$command" in
             gofmt -l -w .
         fi
         ;;
+    hooks) npx --yes husky@9.1.7; printf 'Pre-commit hook installed (Husky).\n' ;;
     lint) go vet ./... ;;
     test)
         if [ "$#" -eq 0 ]; then set -- ./...; fi
